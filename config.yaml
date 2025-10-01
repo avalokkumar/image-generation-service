@@ -1,0 +1,58 @@
+# Image Generation Service Configuration
+
+# Model settings
+models:
+  vae:
+    latent_dim: 128
+    description: "Variational Autoencoder for image generation"
+  
+  gan:
+    latent_dim: 100
+    description: "Generative Adversarial Network"
+  
+  autoregressive:
+    description: "Auto-regressive model for sequential generation"
+  
+  diffusion:
+    description: "Diffusion model for high-quality image generation"
+    architecture: "unet"  # unet or dit
+    timesteps: 1000
+
+# Text-to-Image settings
+t2i:
+  enabled: true
+  text_encoder: "simple"
+  max_text_length: 77
+
+# Data preparation
+data:
+  image_size: 64
+  channels: 3
+  normalize: true
+
+# Diffusion architecture settings
+diffusion_architecture:
+  unet:
+    channels: [64, 128, 256]
+    attention_resolutions: [8, 16]
+  
+  dit:
+    patch_size: 4
+    hidden_size: 512
+    num_layers: 12
+
+# Diffusion training
+diffusion_training:
+  forward_process:
+    beta_start: 0.0001
+    beta_end: 0.02
+    schedule: "linear"
+  
+  backward_process:
+    learning_rate: 0.0001
+    batch_size: 32
+
+# Diffusion sampling
+diffusion_sampling:
+  num_steps: 50
+  guidance_scale: 7.5
